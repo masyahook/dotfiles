@@ -191,8 +191,7 @@ for cdir in "${CLAUDE_DIRS[@]}"; do
 	backup_and_copy "$REPO_DIR/claude/settings.json" "$cdir/settings.json"
 	backup_and_copy "$REPO_DIR/claude/keybindings.json" "$cdir/keybindings.json"
 	backup_and_copy "$REPO_DIR/claude/statusline.sh" "$cdir/statusline.sh"
-	backup_and_copy "$REPO_DIR/claude/subagent-statusline.sh" "$cdir/subagent-statusline.sh"
-	chmod +x "$cdir/statusline.sh" "$cdir/subagent-statusline.sh"
+	chmod +x "$cdir/statusline.sh"
 
 	for kind in agents commands output-styles rules; do
 		[ -d "$REPO_DIR/claude/$kind" ] || continue
@@ -211,6 +210,13 @@ for cdir in "${CLAUDE_DIRS[@]}"; do
 		done
 		find "$cdir/skills" -path "*/scripts/*.sh" -exec chmod +x {} +
 	fi
+done
+
+log "Installing Claude Code mods into ~/.config/claude-mods"
+# settings.json loads them via env.CLAUDE_CODE_PLUGIN_DIRS.
+mkdir -p "$HOME/.config/claude-mods"
+for mod_dir in "$REPO_DIR/claude/mods"/*/; do
+	cp -R "$mod_dir" "$HOME/.config/claude-mods/$(basename "$mod_dir")"
 done
 
 log "Installing herdr's Claude integration and skill"
