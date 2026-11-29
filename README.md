@@ -14,7 +14,8 @@ My personal shell setup: zsh + [oh-my-zsh](https://ohmyz.sh/) + [starship](https
 | `starship/starship.toml` | `~/.config/starship.toml` |
 | `git/.gitconfig.template` | `~/.gitconfig` (rendered with your name/email) |
 | `env/.env.example` | `~/.env` (template — fill in your own keys) |
-| `claude/settings.json`, `keybindings.json`, `statusline.sh`, `subagent-statusline.sh` | every `CLAUDE_CONFIG_DIR` account dir found (`~/.claude`, `~/.claude-*`) |
+| `claude/settings.json`, `keybindings.json`, `statusline.sh` | every `CLAUDE_CONFIG_DIR` account dir found (`~/.claude`, `~/.claude-*`) |
+| `claude/mods/` | `~/.config/claude-mods/` — Claude Code mods (e.g. `subagent-row`, the subagent status rows), loaded via `env.CLAUDE_CODE_PLUGIN_DIRS` in settings.json |
 | `claude/agents/`, `commands/`, `output-styles/`, `rules/`, `skills/` | same account dirs — personal-default agents/commands/output-styles/rules/skills available in every project, unless a project defines its own |
 | `iterm2/com.googlecode.iterm2.plist` | imported into the `com.googlecode.iterm2` preferences domain (macOS only) |
 | `iterm2/Oxocarbon.itermcolors` | standalone copy of the iTerm2 color theme (import manually, not touched by `install.sh`) |
