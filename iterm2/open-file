@@ -1,0 +1,43 @@
+#!/bin/zsh
+# iTerm2 Semantic History handler (Cmd+click on a path).
+# Usage: open-file <path> [line] [workdir]
+# Markdown opens in a glow split pane; HTML/PDF/images in their default app; anything else in VS Code.
+
+file="$1"
+line="$2"
+workdir="$3"
+
+if [[ "$file" != /* && -n "$workdir" ]]; then
+  file="$workdir/$file"
+fi
+
+if [[ ! -e "$file" ]]; then
+  osascript -e "display notification \"Not found: $file\" with title \"iTerm open-file\""
+  exit 1
+fi
+
+case "${file:l}" in
+  *.md|*.markdown|*.mdx)
+    # q closes the pager, which closes the pane.
+    quoted="'${file//\'/\'\\\'\'}'"
+    osascript - "/opt/homebrew/bin/glow -p $quoted" >/dev/null <<'EOF'
+on run argv
+  tell application "iTerm2"
+    tell current session of current window
+      split vertically with default profile command (item 1 of argv)
+    end tell
+  end tell
+end run
+EOF
+    ;;
+  *.html|*.htm|*.pdf|*.png|*.jpg|*.jpeg|*.gif|*.svg)
+    open "$file"
+    ;;
+  *)
+    if [[ -n "$line" ]]; then
+      /usr/local/bin/code -g "$file:$line"
+    else
+      /usr/local/bin/code "$file"
+    fi
+    ;;
+esac

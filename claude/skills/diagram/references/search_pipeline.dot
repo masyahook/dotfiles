@@ -1,0 +1,166 @@
+// Example diagram built with the diagram skill.
+// Render with the included render.py; fixed layout requires neato -n2.
+// Palette: Navy #1B2B4B; Blue #2F6FE4; Panel gray #F1F4F8; White #FFFFFF; Text #000000.
+// Typography: Helvetica Neue Regular and Bold (swap for any installed family).
+// Stock icons: Lucide, with original SVGs and attribution included in assets/.
+// Editable text, boxes, cards, SQL sample and connector paths are native Graphviz.
+// Canvas 1672 x 941; image point (x,y) maps to pos="x,941-y!".
+digraph SearchPipeline {
+  graph [layout="neato", overlap="true", splines="true", notranslate="true",
+         outputorder="nodesfirst", bgcolor="white", dpi=72, pad=0, margin=0,
+         viewport="1672,941,1,836,470.5", charset="UTF-8"];
+  node [fontname="Helvetica Neue", fontcolor="#000000", margin="0"];
+  edge [color="#1B2B4B", penwidth="2.15", arrowsize="1.05"];
+  canvas [shape="box", label="", style="invis", fixedsize="true", width="23.222222", height="13.069444", pos="836,470.5!"];
+
+  // Panels: native Graphviz rounded rectangles, drawn before foreground nodes.
+  extraction_panel [shape="box", label="", pos="279,503.5!", width="3.3333", height="6.7639", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.7"];
+  search_panel [shape="box", label="", pos="825.5,463!", width="11.0139", height="9.8333", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.8"];
+  rag_panel [shape="box", label="", pos="825,598.5!", width="10.6944", height="4.4583", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.4"];
+  bfs_panel [shape="box", label="", pos="825,274!", width="10.6944", height="4.0556", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#2F6FE4", penwidth="1.4"];
+  sql_panel [shape="box", label="", pos="1377.5,477!", width="3.4861", height="7.5", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.7"];
+  // The patient cohort output sits on the canvas without a panel.
+
+  // Section title bands.
+  rag_title_band [shape="box", label="", pos="825,736!", width="10.66667", height="0.59722", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  rag_title_band_lower [shape="box", label="", pos="825,724!", width="10.66667", height="0.26389", fixedsize="true", margin="0", style="filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  bfs_title_band [shape="box", label="", pos="825,397!", width="10.66667", height="0.59722", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="0"];
+  bfs_title_band_lower [shape="box", label="", pos="825,385!", width="10.66667", height="0.26389", fixedsize="true", margin="0", style="filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="0"];
+
+  // Clinical concepts and code cards.
+  extracted_concept [shape="box", label="", pos="282.5,362.5!", width="2.5972", height="0.7361", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="1.2"];
+  // Widened to hold the "Clinical codes" label.
+  medical_codes_card [shape="box", label="", pos="506,626!", width="1.5556", height="1.7778", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.0"];
+  medical_codes_inner [shape="box", label="", pos="506,613!", width="1.3889", height="1.2222", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#FFFFFF", penwidth="0.0"];
+  brain_circuit_card [shape="box", label="", pos="642.5,634.5!", width="1.5972", height="1.625", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.0"];
+  retrieved_header [shape="box", label="", pos="914.5,651.5!", width="1.7361", height="0.8194", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.0"];
+  retrieved_codes_card [shape="box", label="", pos="913,581!", width="1.4444", height="1.3889", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.0"];
+  retrieved_inner [shape="box", label="", pos="913,581.5!", width="1.3056", height="1.2083", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#FFFFFF", penwidth="0.0"];
+  // Same height as approach 2's card so both leave equal room under their header.
+  rag_relevant_card [shape="box", label="", pos="1144.5,586!", width="1.4583", height="2.08333", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.1"];
+  rag_relevant_header [shape="box", label="", pos="1144.5,640.5!", width="1.4306", height="0.5417", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  rag_relevant_header_square [shape="box", label="", pos="1144.5,629.5!", width="1.4306", height="0.2361", fixedsize="true", margin="0", style="filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+
+  // Agentic search cards.
+  sql_code_panel [shape="box", label="", pos="1378,287.5!", width="3.1111", height="1.3472", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="0.9"];
+
+  // Existing Lucide stock SVGs exported as high-resolution transparent PNGs.
+  document_heart_icon [shape="none", label="", pos="68,561!", width="1.5", height="1.8333", fixedsize="true", margin="0", image="assets/document_heart.png", imagescale="both"];
+  document_search_icon [shape="none", label="", pos="286.5,569!", width="1.6528", height="1.5833", fixedsize="true", margin="0", image="assets/document_search.png", imagescale="both"];
+  brain_circuit_icon [shape="none", label="", pos="641,613.5!", width="0.8333", height="0.8472", fixedsize="true", margin="0", image="assets/brain_circuit.png", imagescale="both"];
+  database_icon [shape="none", label="", pos="779.5,634.5!", width="1.125", height="1.2361", fixedsize="true", margin="0", image="assets/database.png", imagescale="both"];
+  bot_icon [shape="none", label="", pos="1029,611!", width="0.9167", height="1.3889", fixedsize="true", margin="0", image="assets/bot.png", imagescale="both"];
+  database_code_icon [shape="none", label="", pos="1377.5,559!", width="2.1528", height="2.3611", fixedsize="true", margin="0", image="assets/database_code.png", imagescale="both"];
+  people_table_icon [shape="none", label="", pos="1597,488.5!", width="1.75", height="1.875", fixedsize="true", margin="0", image="assets/people_table.png", imagescale="both"];
+
+  // Native text: left input and concept extraction tool.
+  trial_heading_1 [shape="plain", pos="68,474.7!", label="Clinical trial", fontname="Helvetica Neue Bold", fontsize="22", fontcolor="#1B2B4B"];
+  trial_heading_2 [shape="plain", pos="68,447.7!", label="I/E criterion", fontname="Helvetica Neue Bold", fontsize="22", fontcolor="#1B2B4B"];
+  extraction_heading_1 [shape="plain", pos="279,711.575!", label="Clinical Concept", fontname="Helvetica Neue Bold", fontsize="24.5", fontcolor="#1B2B4B"];
+  extraction_heading_2 [shape="plain", pos="280,681.575!", label="Extraction Tool", fontname="Helvetica Neue Bold", fontsize="24.5", fontcolor="#1B2B4B"];
+  extraction_body_1 [shape="plain", pos="279,493.3!", label="Parse and extract", fontname="Helvetica Neue", fontsize="18", fontcolor="#000000"];
+  extraction_body_2 [shape="plain", pos="279,470.3!", label="clinical concepts", fontname="Helvetica Neue", fontsize="18", fontcolor="#000000"];
+  extraction_body_3 [shape="plain", pos="279,447.3!", label="from text", fontname="Helvetica Neue", fontsize="18", fontcolor="#000000"];
+  extraction_pill_label [shape="plain", pos="282.5,362.475!", label="Clinical concept", fontname="Helvetica Neue Bold", fontsize="18.5", fontcolor="#FFFFFF"];
+  extraction_example_1 [shape="plain", pos="284,315.95!", label="(e.g., “type 1 diabetes", fontname="Helvetica Neue", fontsize="17", fontcolor="#000000"];
+  extraction_example_2 [shape="plain", pos="278,294.95!", label="mellitus”)", fontname="Helvetica Neue", fontsize="17", fontcolor="#000000"];
+
+  // Native text: RAG-based code search.
+  search_title [shape="plain", pos="827,789.325!", label="Code Search Tool", fontname="Helvetica Neue Bold", fontsize="29.5", fontcolor="#1B2B4B"];
+  rag_title [shape="plain", pos="647,736.75!", label="Approach 1: RAG-based search", fontname="Helvetica Neue Bold", fontsize="25", fontcolor="#FFFFFF"];
+  medical_codes_label [shape="plain", pos="506,673.425!", label="Clinical codes", fontname="Helvetica Neue Bold", fontsize="14.5", fontcolor="#1B2B4B"];
+  medical_codes [shape="plain", pos="506,613!", fontname="Helvetica Neue", fontsize="14.5", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="21">A00.0</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">A00.1</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">A00.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">...</TD></TR></TABLE>>];
+  brain_circuit_label_1 [shape="plain", pos="642,678.425!", label="Embedding", fontname="Helvetica Neue Bold", fontsize="15.5", fontcolor="#1B2B4B"];
+  brain_circuit_label_2 [shape="plain", pos="642,661.425!", label="model", fontname="Helvetica Neue Bold", fontsize="15.5", fontcolor="#1B2B4B"];
+  brain_circuit_caption_1 [shape="plain", pos="640,565.865!", label="Generate embeddings", fontname="Helvetica Neue", fontsize="13.9", fontcolor="#000000"];
+  brain_circuit_caption_2 [shape="plain", pos="640,547.47!", label="for clinical codes", fontname="Helvetica Neue", fontsize="14.2", fontcolor="#000000"];
+  database_label_1 [shape="plain", pos="779,578.95!", label="Embedding", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#1B2B4B"];
+  database_label_2 [shape="plain", pos="779,557.95!", label="store", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#1B2B4B"];
+  retrieved_header_label_1 [shape="plain", pos="914.5,664.795!", label="Retrieved codes", fontname="Helvetica Neue Bold", fontsize="13.7", fontcolor="#1B2B4B"];
+  retrieved_header_label_2 [shape="plain", pos="914.5,644.075!", label="(top threshold)", fontname="Helvetica Neue Bold", fontsize="14.5", fontcolor="#1B2B4B"];
+  retrieved_codes [shape="plain", pos="913,581.5!", fontname="Helvetica Neue", fontsize="14.5", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="21">E10</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">E10.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">E11.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">...</TD></TR></TABLE>>];
+  filter_label [shape="plain", pos="1028.5,549.125!", label="LLM filter", fontname="Helvetica Neue Bold", fontsize="17.5", fontcolor="#1B2B4B"];
+  filter_caption_1 [shape="plain", pos="1029,511.18!", label="Filter and rank", fontname="Helvetica Neue", fontsize="14.8", fontcolor="#000000"];
+  filter_caption_2 [shape="plain", pos="1029,491.18!", label="relevant codes", fontname="Helvetica Neue", fontsize="14.8", fontcolor="#000000"];
+  rag_relevant_label [shape="plain", pos="1144.5,641.48!", label="Relevant codes", fontname="Helvetica Neue Bold", fontsize="12.8", fontcolor="#FFFFFF"];
+  // ICD-10-CM examples for the extracted concept; left-aligned so the list reads evenly.
+  rag_relevant_codes [shape="plain", pos="1144.5,566!", fontname="Helvetica Neue", fontsize="14.5", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="21">E10</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">E10.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">E10.65</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="21">...</TD></TR></TABLE>>];
+  similarity_caption_1 [shape="plain", pos="691,507.425!", label="Similarity search", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+  similarity_caption_2 [shape="plain", pos="691,488.425!", label="(using embedding)", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+
+  // Native text: agentic BFS graph search.
+  // x shifted 10.1 left of the old title so the shorter text keeps the same left edge.
+  bfs_title [shape="plain", pos="693.4,396.75!", label="Approach 2: Agentic BFS graph search", fontname="Helvetica Neue Bold", fontsize="25", fontcolor="#FFFFFF"];
+
+  // Native text: SQL generation and patient cohort.
+  sql_title [shape="plain", pos="1377.5,709.7!", label="SQL Generation Tool", fontname="Helvetica Neue Bold", fontsize="22", fontcolor="#1B2B4B"];
+  database_code_label [shape="plain", pos="1377.5,458.35!", label="SQL generation", fontname="Helvetica Neue Bold", fontsize="21", fontcolor="#1B2B4B"];
+  sql_caption_1 [shape="plain", pos="1377.5,427.125!", label="Generate SQL queries", fontname="Helvetica Neue", fontsize="17.5", fontcolor="#000000"];
+  sql_caption_2 [shape="plain", pos="1377.5,404.625!", label="using relevant codes", fontname="Helvetica Neue", fontsize="17.5", fontcolor="#000000"];
+  sql_caption_3 [shape="plain", pos="1377.5,382.125!", label="(e.g., OMOP CDM)", fontname="Helvetica Neue", fontsize="17.5", fontcolor="#000000"];
+  cohort_title [shape="plain", pos="1598,590.475!", label="Patient cohort", fontname="Helvetica Neue Bold", fontsize="18.5", fontcolor="#1B2B4B"];
+  cohort_caption_1 [shape="plain", pos="1598,404.425!", label="Patients matching", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+  cohort_caption_2 [shape="plain", pos="1598,381.425!", label="inclusion/exclusion", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+  cohort_caption_3 [shape="plain", pos="1598,360.425!", label="criteria", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+
+  // SQL sample: editable, syntax-colored native text.
+  sql_sample [shape=plain, pos="1379,289!", fontname="Helvetica Neue", fontsize=12.5, fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="18"><FONT COLOR="#2F6FE4"><B>SELECT</B></FONT>&#160;person_id</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="18"><FONT COLOR="#2F6FE4"><B>FROM</B></FONT>&#160;condition_occurrence</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="18"><FONT COLOR="#2F6FE4"><B>WHERE</B></FONT>&#160;condition_concept_id</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="18">&#160;&#160;<FONT COLOR="#2F6FE4"><B>IN</B></FONT>&#160;( ... );</TD></TR></TABLE>>];
+
+  // Connectors: native directed Graphviz edges with explicit spline control points.
+  codes_join [shape="point", style="invis", label="", width="0", height="0", pos="1237,531!"];
+  document_heart_icon -> extraction_panel [pos="e,157,538 125,538 135,538 145,538 150,538", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  extraction_panel -> search_panel [pos="e,427,538 402,538 409,538 416,538 421,538", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  extraction_body_3 -> extracted_concept [pos="e,281,395 281,427 281,419.8333 281,412.6667 281,405.5", color="#1B2B4B", penwidth="1.9", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  medical_codes_card -> brain_circuit_card [pos="e,582,629 565,629 569,629 573,629 577,629", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  brain_circuit_card -> database_icon [pos="e,734,629 706,629 711.8333,629 717.6667,629 723.5,629", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  database_icon -> retrieved_header [pos="e,849,622 823,622 828.1667,622 833.3333,622 838.5,622", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  retrieved_codes_card -> bot_icon [pos="e,994,602 970,602 974.5,602 979,602 983.5,602", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  bot_icon -> rag_relevant_card [pos="e,1089,602 1065,602 1069.5,602 1074,602 1078.5,602", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  // The extraction tool's clinical concept pill feeds this approach directly.
+  extracted_concept -> database_icon [pos="e,780,543 377,378 390,378 400,378 407,378 411,378 414,381 414,387 414,412 414,440 414,466 414,470 416,474 422,474 470,474 530,474 600,474 657,474 714,474 771,474 777,474 780,475 780,481 780,498 780,515 780,532", color="#1B2B4B", penwidth="1.9", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  rag_relevant_card -> codes_join [pos="1202,602 1210,602 1220,602 1227,602 1234,602 1237,599 1237,592 1237,575 1237,558 1237,541 1237,534 1238,531 1247,531", color="#1B2B4B", penwidth="2.6", arrowsize="1.05", arrowhead="none", headclip="false", tailclip="false"];
+  codes_join -> database_code_icon [pos="e,1278,531 1246,531 1254,531 1262,531 1270,531", color="#1B2B4B", penwidth="2.6", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  sql_panel -> people_table_icon [pos="e,1531,531 1506,531 1513,531 1520,531 1525,531", color="#1B2B4B", penwidth="2.3", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+
+  // Revised approach 2: every judge processes all children of one parent.
+  // Explore: fetch every child; fan out one judge per explored parent in the next layer.
+  // Relevant: save that node's code. Irrelevant: end that branch.
+  // Repeat until no Explore nodes remain, then combine all saved codes across judges/layers.
+  // Three stock bot icons represent parallel judges; their number is illustrative.
+  parallel_judges [shape="box", label="", pos="696.5,246.5!", width="3.09722", height="2.20833", fixedsize="true", margin="0", style="rounded,filled,dashed", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.05"];
+  decision_explore [shape="box", label="", pos="930,304.5!", width="2.36111", height="0.68056", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="1.1"];
+  decision_relevant [shape="box", label="", pos="930,247.5!", width="2.36111", height="0.68056", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#2F6FE4", penwidth="1.1"];
+  decision_irrelevant [shape="box", label="", pos="930,190.5!", width="2.36111", height="0.68056", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.0"];
+  bfs_relevant_card [shape="box", label="", pos="1137.5,241!", width="1.625", height="2.08333", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#2F6FE4", penwidth="1.0"];
+  combined_header [shape="box", label="", pos="1137.5,296.5!", width="1.625", height="0.5417", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="0"];
+  combined_header_lower [shape="box", label="", pos="1137.5,285.5!", width="1.625", height="0.2361", fixedsize="true", margin="0", style="filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="0"];
+  ontologies_icon [shape="none", label="", pos="517,274!", width="1.38889", height="1.44444", fixedsize="true", margin="0", image="assets/graph_nodes.png", imagescale="both"];
+  // Judge icons: centred on the panel width, centred in the space below its title.
+  parallel_judge_icon_1 [shape="none", label="", pos="642.5,232!", width="0.55556", height="0.56944", fixedsize="true", margin="0", image="assets/bot_small_a.png", imagescale="both"];
+  parallel_judge_icon_2 [shape="none", label="", pos="696.5,232!", width="0.55556", height="0.56944", fixedsize="true", margin="0", image="assets/bot_small_b.png", imagescale="both"];
+  parallel_judge_icon_3 [shape="none", label="", pos="750.5,232!", width="0.55556", height="0.56944", fixedsize="true", margin="0", image="assets/bot_small_c.png", imagescale="both"];
+  // Two lines: the full name does not fit between the panel edge and the judges box.
+  ontologies_label_1 [shape="plain", pos="517,210.125!", label="Clinical", fontname="Helvetica Neue Bold", fontsize="17.5", fontcolor="#1B2B4B"];
+  ontologies_label_2 [shape="plain", pos="517,189.125!", label="Ontologies", fontname="Helvetica Neue Bold", fontsize="17.5", fontcolor="#1B2B4B"];
+  parallel_judges_title [shape="plain", pos="696.5,308.95!", label="Parallel LLM judges", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#1B2B4B"];
+  explore_label [shape="plain", pos="930,312.95!", label="Explore", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#FFFFFF"];
+  explore_caption [shape="plain", pos="930,291.62!", label="Get all children", fontname="Helvetica Neue", fontsize="13.2", fontcolor="#FFFFFF"];
+  relevant_label [shape="plain", pos="930,255.95!", label="Relevant", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#1B2B4B"];
+  relevant_caption [shape="plain", pos="930,234.62!", label="Save code", fontname="Helvetica Neue", fontsize="13.2", fontcolor="#000000"];
+  irrelevant_label [shape="plain", pos="930,198.95!", label="Irrelevant", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#1B2B4B"];
+  irrelevant_caption [shape="plain", pos="930,177.62!", label="Stop this branch", fontname="Helvetica Neue", fontsize="13.2", fontcolor="#000000"];
+  next_layer_label [shape="plain", pos="804,361.62!", label="New parallel judges at the next layer", fontname="Helvetica Neue", fontsize="13.2", fontcolor="#1B2B4B"];
+  combined_timing [shape="plain", pos="1137.5,334.9!", label="On completion", fontname="Helvetica Neue Bold", fontsize="14", fontcolor="#1B2B4B"];
+  combined_label [shape="plain", pos="1137.5,297.5!", label="Relevant codes", fontname="Helvetica Neue Bold", fontsize="13", fontcolor="#FFFFFF"];
+  bfs_relevant_codes [shape="plain", pos="1137.5,222!", fontname="Helvetica Neue", fontsize="14", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="22">E10</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">E10.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">E10.22</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">...</TD></TR></TABLE>>];
+  ontologies_icon -> parallel_judges [pos="e,584,253 565,253 568.5,253 572,253 575.5,253", color="#1B2B4B", penwidth="1.8", arrowsize="0.85", arrowhead="normal", headclip="false", tailclip="false"];
+  parallel_judges -> decision_explore [pos="e,844,304.5 808,286 817.4799,290.87164 826.9599,295.74328 836.4398,300.61491", color="#1B2B4B", penwidth="1.8", arrowsize="0.85", arrowhead="normal", headclip="false", tailclip="false"];
+  parallel_judges -> decision_relevant [pos="e,844,247.5 808,247 817.1669,247.12732 826.3339,247.25464 835.5008,247.38196", color="#1B2B4B", penwidth="1.8", arrowsize="0.85", arrowhead="normal", headclip="false", tailclip="false"];
+  parallel_judges -> decision_irrelevant [pos="e,844,190.5 808,208 817.4518,203.40538 826.9036,198.81076 836.3554,194.21614", color="#1B2B4B", penwidth="1.8", arrowsize="0.85", arrowhead="normal", headclip="false", tailclip="false"];
+  decision_relevant -> bfs_relevant_card [pos="e,1078,247.5 1016,247.5 1033.8333,247.5 1051.6667,247.5 1069.5,247.5", color="#2F6FE4", penwidth="2.0", arrowsize="0.85", arrowhead="normal", headclip="false", tailclip="false"];
+  decision_explore -> parallel_judges [pos="e,696.5,326 930,330 930,333 930,336 930,339 930,343 927,346 922,346 850,346 778,346 704,346 700,346 696.5,343 696.5,339 696.5,337.5 696.5,336 696.5,334.5", color="#2F6FE4", penwidth="1.8", arrowsize="0.85", arrowhead="normal", headclip="false", tailclip="false"];
+  bfs_relevant_card -> codes_join [pos="1201,255 1210,255 1220,255 1227,255 1234,255 1237,258 1237,265 1237,351 1237,435 1237,521 1237,528 1238,531 1247,531", color="#1B2B4B", penwidth="2.6", arrowsize="1.05", arrowhead="none", headclip="false", tailclip="false"];
+
+  // Clinical Concept input: the extraction tool's pill feeds the parallel LLM judges directly.
+  extracted_concept -> parallel_judges [pos="e,622,326 377,347.5 420,347.5 470,347.5 520,347.5 565,347.5 595,347.5 614,347.5 619,347.5 622,344.5 622,339.5 622,338 622,336 622,334.5", color="#1B2B4B", penwidth="1.9", arrowsize="0.85", arrowhead="normal", headclip="false", tailclip="false"];
+}

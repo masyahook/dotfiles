@@ -192,6 +192,7 @@ for cdir in "${CLAUDE_DIRS[@]}"; do
 	backup_and_copy "$REPO_DIR/claude/keybindings.json" "$cdir/keybindings.json"
 	backup_and_copy "$REPO_DIR/claude/statusline.sh" "$cdir/statusline.sh"
 	chmod +x "$cdir/statusline.sh"
+	backup_and_copy "$REPO_DIR/claude/CLAUDE.md" "$cdir/CLAUDE.md"
 
 	for kind in agents commands output-styles rules; do
 		[ -d "$REPO_DIR/claude/$kind" ] || continue
@@ -219,6 +220,14 @@ for mod_dir in "$REPO_DIR/claude/mods"/*/; do
 	cp -R "$mod_dir" "$HOME/.config/claude-mods/$(basename "$mod_dir")"
 done
 
+log "Installing Claude Code hook scripts into ~/.config/claude-hooks"
+# settings.json runs these from its "hooks" section.
+mkdir -p "$HOME/.config/claude-hooks"
+for f in "$REPO_DIR/claude/hooks"/*; do
+	backup_and_copy "$f" "$HOME/.config/claude-hooks/$(basename "$f")"
+	chmod +x "$HOME/.config/claude-hooks/$(basename "$f")"
+done
+
 log "Installing herdr's Claude integration and skill"
 # Session-restore hook + the skill that lets Claude drive herdr panes (uses ~/.claude)
 herdr integration install claude
@@ -228,6 +237,13 @@ herdr --skill >"$HOME/.claude/skills/herdr/SKILL.md"
 if [ "$OS" = "Darwin" ]; then
 	log "Installing iTerm2"
 	[ -d "/Applications/iTerm.app" ] || install_packages --cask iterm2
+	log "Installing iTerm2 helper scripts into ~/.config/iterm2"
+	mkdir -p "$HOME/.config/iterm2"
+	# Cmd+click handler, used by the profile's Semantic History setting.
+	backup_and_copy "$REPO_DIR/iterm2/open-file" "$HOME/.config/iterm2/open-file"
+	chmod +x "$HOME/.config/iterm2/open-file"
+	# iTerm2's Claude Code status tool, called from the hooks in settings.json.
+	ln -sf /Applications/iTerm.app/Contents/Resources/utilities/cc-status "$HOME/.config/iterm2/cc-status"
 	log "Importing iTerm2 preferences"
 	defaults import com.googlecode.iterm2 "$REPO_DIR/iterm2/com.googlecode.iterm2.plist"
 	log "iTerm2 preferences imported — restart iTerm2 to pick them up"

@@ -1,0 +1,120 @@
+// Example diagram built with the diagram skill.
+// Render with the included render.py; fixed layout requires neato -n2.
+// Palette: Navy #1B2B4B; Blue #2F6FE4; Panel gray #F1F4F8; White #FFFFFF; Text #000000.
+// Typography: Helvetica Neue Regular and Bold (swap for any installed family).
+// Stock icons: Lucide, reused from assets/ with attribution in assets/SOURCES.json.
+// Canvas 1672 x 941; image point (x,y) maps to pos="x,941-y!".
+digraph EvaluationFlow {
+  graph [layout="neato", overlap="true", splines="true", notranslate="true",
+         outputorder="nodesfirst", bgcolor="white", dpi=72, pad=0, margin=0,
+         viewport="1672,941,1,836,470.5", charset="UTF-8"];
+  node [fontname="Helvetica Neue", fontcolor="#000000", margin="0"];
+  edge [color="#1B2B4B", penwidth="2.15", arrowsize="1.05"];
+  canvas [shape="box", label="", style="invis", fixedsize="true", width="23.222222", height="13.069444", pos="836,470.5!"];
+
+  // Panels: drawn before the foreground cards so they sit underneath.
+  vsac_panel [shape="box", label="", pos="560,747.5!", width="8.6111", height="4.375", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.7"];
+  select_panel [shape="box", label="", pos="1276,747.5!", width="10.1667", height="4.375", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.7"];
+  eval_panel [shape="box", label="", pos="841,297.5!", width="22.25", height="7.0139", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.7"];
+
+  // Value set card and its code list: the conceptual model.
+  valueset_card [shape="box", label="", pos="455,750!", width="3.8889", height="2.2222", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.2"];
+  valueset_header [shape="box", label="", pos="455,811!", width="3.8889", height="0.5278", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  valueset_header_square [shape="box", label="", pos="455,801.5!", width="3.8889", height="0.2639", fixedsize="true", margin="0", style="filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  codes_card [shape="box", label="", pos="730,750!", width="2.0833", height="2.2222", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#2F6FE4", penwidth="1.2"];
+  codes_header [shape="box", label="", pos="730,811!", width="2.0833", height="0.5278", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="0"];
+  codes_header_square [shape="box", label="", pos="730,801.5!", width="2.0833", height="0.2639", fixedsize="true", margin="0", style="filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="0"];
+
+  // Selection pills: three code systems kept, from three publishers.
+  system_pill_1 [shape="box", label="", pos="1165,788!", width="2.0833", height="0.6111", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="1.1"];
+  system_pill_2 [shape="box", label="", pos="1340,788!", width="2.0833", height="0.6111", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="1.1"];
+  system_pill_3 [shape="box", label="", pos="1515,788!", width="2.0833", height="0.6111", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="1.1"];
+  publisher_pill_1 [shape="box", label="", pos="1165,714!", width="2.0833", height="0.6111", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="1.1"];
+  publisher_pill_2 [shape="box", label="", pos="1340,714!", width="2.0833", height="0.6111", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="1.1"];
+  publisher_pill_3 [shape="box", label="", pos="1515,714!", width="2.0833", height="0.6111", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="1.1"];
+
+  // Evaluation: one value set in, model output compared against its own codes.
+  eval_valueset_card [shape="box", label="", pos="175,268!", width="2.7778", height="2.2222", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.2"];
+  eval_valueset_header [shape="box", label="", pos="175,329!", width="2.7778", height="0.5278", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  eval_valueset_header_square [shape="box", label="", pos="175,319.5!", width="2.7778", height="0.2639", fixedsize="true", margin="0", style="filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  code_search_box [shape="box", label="", pos="610,370!", width="5.0", height="2.0833", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.2"];
+  approach_pill_1 [shape="box", label="", pos="645,378!", width="2.7778", height="0.4444", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="1.0"];
+  approach_pill_2 [shape="box", label="", pos="645,332!", width="2.7778", height="0.4444", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="1.0"];
+  expected_card [shape="box", label="", pos="500,166!", width="1.9444", height="2.2222", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.2"];
+  expected_header [shape="box", label="", pos="500,227!", width="1.9444", height="0.5278", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  expected_header_square [shape="box", label="", pos="500,217.5!", width="1.9444", height="0.2639", fixedsize="true", margin="0", style="filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  returned_card [shape="box", label="", pos="900,370!", width="1.9444", height="2.2222", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#2F6FE4", penwidth="1.2"];
+  returned_header [shape="box", label="", pos="900,431!", width="1.9444", height="0.5278", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="0"];
+  returned_header_square [shape="box", label="", pos="900,421.5!", width="1.9444", height="0.2639", fixedsize="true", margin="0", style="filled", fillcolor="#2F6FE4", color="#2F6FE4", penwidth="0"];
+  compare_box [shape="box", label="", pos="1160,270!", width="2.7778", height="1.5278", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.2"];
+  metrics_card [shape="box", label="", pos="1475,270!", width="3.4722", height="2.6389", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#FFFFFF", color="#1B2B4B", penwidth="1.2"];
+  metrics_header [shape="box", label="", pos="1475,346!", width="3.4722", height="0.5278", fixedsize="true", margin="0", style="rounded,filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+  metrics_header_square [shape="box", label="", pos="1475,336.5!", width="3.4722", height="0.2639", fixedsize="true", margin="0", style="filled", fillcolor="#1B2B4B", color="#1B2B4B", penwidth="0"];
+
+  // Existing Lucide stock PNGs, reused from the code-search diagram.
+  vsac_icon [shape="none", label="", pos="118,762!", width="1.6667", height="1.8333", fixedsize="true", margin="0", image="assets/database.png", imagescale="both"];
+  code_search_icon [shape="none", label="", pos="480,355!", width="0.6667", height="1.0", fixedsize="true", margin="0", image="assets/bot.png", imagescale="both"];
+
+  // Native text: VSAC source.
+  vsac_heading [shape="plain", pos="118,660!", label="VSAC", fontname="Helvetica Neue Bold", fontsize="24", fontcolor="#1B2B4B"];
+  vsac_caption_1 [shape="plain", pos="118,626!", label="Value Set", fontname="Helvetica Neue", fontsize="15", fontcolor="#000000"];
+  vsac_caption_2 [shape="plain", pos="118,604!", label="Authority Center", fontname="Helvetica Neue", fontsize="15", fontcolor="#000000"];
+
+  // Native text: value set model.
+  vsac_panel_title [shape="plain", pos="560,868!", label="VSAC Value Set", fontname="Helvetica Neue Bold", fontsize="24.5", fontcolor="#1B2B4B"];
+  valueset_header_label [shape="plain", pos="455,812!", label="Value set", fontname="Helvetica Neue Bold", fontsize="15", fontcolor="#FFFFFF"];
+  valueset_rows [shape="plain", pos="455,731!", fontname="Helvetica Neue", fontsize="14", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="28">Name</TD><TD WIDTH="16"></TD><TD ALIGN="LEFT"><FONT COLOR="#1B2B4B"><B>Type 1 diabetes</B></FONT></TD></TR><TR><TD ALIGN="LEFT" HEIGHT="28">Code system</TD><TD></TD><TD ALIGN="LEFT"><FONT COLOR="#1B2B4B"><B>ICD10CM</B></FONT></TD></TR><TR><TD ALIGN="LEFT" HEIGHT="28">Publisher</TD><TD></TD><TD ALIGN="LEFT"><FONT COLOR="#1B2B4B"><B>NCQA</B></FONT></TD></TR></TABLE>>];
+  codes_header_label [shape="plain", pos="730,812!", label="Codes", fontname="Helvetica Neue Bold", fontsize="15", fontcolor="#FFFFFF"];
+  codes_list [shape="plain", pos="730,731!", fontname="Helvetica Neue", fontsize="14.5", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="22">E10</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">E10.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">E10.65</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">...</TD></TR></TABLE>>];
+  vsac_caption_a [shape="plain", pos="560,642!", label="A value set names the codes that", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+  vsac_caption_b [shape="plain", pos="560,620!", label="define one clinical concept", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+
+  // Native text: selection.
+  select_panel_title [shape="plain", pos="1276,868!", label="Selected Value Sets", fontname="Helvetica Neue Bold", fontsize="24.5", fontcolor="#1B2B4B"];
+  system_row_label [shape="plain", pos="1010,788!", label="Code systems", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#1B2B4B"];
+  publisher_row_label [shape="plain", pos="1010,714!", label="Publishers", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#1B2B4B"];
+  system_pill_label_1 [shape="plain", pos="1165,789!", label="ICD10CM", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#FFFFFF"];
+  system_pill_label_2 [shape="plain", pos="1340,789!", label="SNOMEDCT", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#FFFFFF"];
+  system_pill_label_3 [shape="plain", pos="1515,789!", label="RXNORM", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#FFFFFF"];
+  publisher_pill_label_1 [shape="plain", pos="1165,715!", label="CSTE", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#FFFFFF"];
+  publisher_pill_label_2 [shape="plain", pos="1340,715!", label="NCQA", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#FFFFFF"];
+  publisher_pill_label_3 [shape="plain", pos="1515,715!", label="Optum", fontname="Helvetica Neue Bold", fontsize="17", fontcolor="#FFFFFF"];
+  select_caption_a [shape="plain", pos="1276,652!", label="Kept value sets from three code systems", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+  select_caption_b [shape="plain", pos="1276,630!", label="and three publishers", fontname="Helvetica Neue", fontsize="15.5", fontcolor="#000000"];
+
+  // Native text: evaluation.
+  eval_panel_title [shape="plain", pos="841,512!", label="Evaluation", fontname="Helvetica Neue Bold", fontsize="26", fontcolor="#1B2B4B"];
+  eval_valueset_header_label [shape="plain", pos="175,330!", label="Value set", fontname="Helvetica Neue Bold", fontsize="15", fontcolor="#FFFFFF"];
+  eval_valueset_name [shape="plain", pos="175,276!", label="Type 1 diabetes", fontname="Helvetica Neue Bold", fontsize="15", fontcolor="#1B2B4B"];
+  eval_valueset_system [shape="plain", pos="175,249!", label="ICD10CM", fontname="Helvetica Neue", fontsize="13.5", fontcolor="#000000"];
+  eval_valueset_publisher [shape="plain", pos="175,225!", label="NCQA", fontname="Helvetica Neue", fontsize="13.5", fontcolor="#000000"];
+  eval_valueset_caption [shape="plain", pos="175,166!", label="One of the selected value sets", fontname="Helvetica Neue", fontsize="13", fontcolor="#000000"];
+  name_edge_label [shape="plain", pos="370,390!", label="value set name", fontname="Helvetica Neue", fontsize="13", fontcolor="#1B2B4B"];
+  codes_edge_label [shape="plain", pos="370,143!", label="value set codes", fontname="Helvetica Neue", fontsize="13", fontcolor="#1B2B4B"];
+  code_search_title [shape="plain", pos="610,422!", label="Code Search Tool", fontname="Helvetica Neue Bold", fontsize="18", fontcolor="#1B2B4B"];
+  approach_pill_label_1 [shape="plain", pos="645,379!", label="Approach 1: RAG-based", fontname="Helvetica Neue Bold", fontsize="13", fontcolor="#FFFFFF"];
+  approach_pill_label_2 [shape="plain", pos="645,333!", label="Approach 2: Agentic BFS", fontname="Helvetica Neue Bold", fontsize="13", fontcolor="#FFFFFF"];
+  expected_header_label [shape="plain", pos="500,228!", label="Expected codes", fontname="Helvetica Neue Bold", fontsize="13", fontcolor="#FFFFFF"];
+  expected_list [shape="plain", pos="500,147!", fontname="Helvetica Neue", fontsize="14.5", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="22">E10</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">E10.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">E10.65</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">...</TD></TR></TABLE>>];
+  returned_header_label [shape="plain", pos="900,432!", label="Returned codes", fontname="Helvetica Neue Bold", fontsize="13", fontcolor="#FFFFFF"];
+  returned_list [shape="plain", pos="900,351!", fontname="Helvetica Neue", fontsize="14.5", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="22">E10</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">E10.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">E11.9</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="22">...</TD></TR></TABLE>>];
+  compare_title [shape="plain", pos="1160,297!", label="Compare", fontname="Helvetica Neue Bold", fontsize="18", fontcolor="#1B2B4B"];
+  compare_caption_a [shape="plain", pos="1160,268!", label="Overlap of returned", fontname="Helvetica Neue", fontsize="13", fontcolor="#000000"];
+  compare_caption_b [shape="plain", pos="1160,248!", label="and expected codes", fontname="Helvetica Neue", fontsize="13", fontcolor="#000000"];
+  metrics_header_label [shape="plain", pos="1475,347!", label="Evaluation metrics", fontname="Helvetica Neue Bold", fontsize="13", fontcolor="#FFFFFF"];
+  metrics_rows [shape="plain", pos="1475,251!", fontname="Helvetica Neue", fontsize="13", fontcolor="#000000", label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD ALIGN="LEFT" HEIGHT="30"><FONT COLOR="#1B2B4B"><B>Precision</B></FONT></TD><TD WIDTH="14"></TD><TD ALIGN="LEFT">matched / returned</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="30"><FONT COLOR="#1B2B4B"><B>Recall</B></FONT></TD><TD></TD><TD ALIGN="LEFT">matched / expected</TD></TR><TR><TD ALIGN="LEFT" HEIGHT="30"><FONT COLOR="#1B2B4B"><B>F1</B></FONT></TD><TD></TD><TD ALIGN="LEFT">harmonic mean</TD></TR></TABLE>>];
+  metrics_caption [shape="plain", pos="1475,155!", label="Computed per value set", fontname="Helvetica Neue", fontsize="13", fontcolor="#000000"];
+
+  // Connectors: explicit spline control points, matched to the fixed layout.
+  eval_join [shape="point", style="invis", label="", width="0", height="0", pos="1020,270!"];
+  vsac_icon -> vsac_panel [pos="e,245,750 182,750 200,750 218,750 234,750", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  vsac_panel -> select_panel [pos="e,905,750 873,750 882,750 891,750 898,750", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  valueset_card -> codes_card [pos="e,650,750 597,750 610,750 623,750 637,750", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  eval_valueset_card -> code_search_box [pos="e,425,370 277,310 295,310 315,310 333,310 338,310 340,313 340,319 340,340 340,355 340,363 340,367 343,370 349,370 370,370 395,370 416,370", color="#1B2B4B", penwidth="1.9", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  eval_valueset_card -> expected_card [pos="e,425,166 277,226 295,226 315,226 333,226 338,226 340,223 340,217 340,200 340,185 340,172 340,169 343,166 349,166 370,166 395,166 416,166", color="#1B2B4B", penwidth="1.9", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  code_search_box -> returned_card [pos="e,826,370 793,370 802,370 811,370 818,370", color="#1B2B4B", penwidth="2.15", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  returned_card -> eval_join [pos="973,370 985,370 998,370 1010,370 1016,370 1020,367 1020,361 1020,330 1020,300 1020,278 1020,274 1021,270 1029,270", color="#1B2B4B", penwidth="2.3", arrowsize="1.05", arrowhead="none", headclip="false", tailclip="false"];
+  expected_card -> eval_join [pos="573,166 700,166 850,166 950,166 1010,166 1020,169 1020,175 1020,205 1020,235 1020,262 1020,266 1021,270 1029,270", color="#1B2B4B", penwidth="2.3", arrowsize="1.05", arrowhead="none", headclip="false", tailclip="false"];
+  eval_join -> compare_box [pos="e,1055,270 1029,270 1036,270 1043,270 1049,270", color="#1B2B4B", penwidth="2.3", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+  compare_box -> metrics_card [pos="e,1345,270 1263,270 1285,270 1307,270 1329,270", color="#1B2B4B", penwidth="2.3", arrowsize="1.05", arrowhead="normal", headclip="false", tailclip="false"];
+}

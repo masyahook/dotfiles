@@ -14,9 +14,11 @@ My personal shell setup: zsh + [oh-my-zsh](https://ohmyz.sh/) + [starship](https
 | `starship/starship.toml` | `~/.config/starship.toml` |
 | `git/.gitconfig.template` | `~/.gitconfig` (rendered with your name/email) |
 | `env/.env.example` | `~/.env` (template — fill in your own keys) |
-| `claude/settings.json`, `keybindings.json`, `statusline.sh` | every `CLAUDE_CONFIG_DIR` account dir found (`~/.claude`, `~/.claude-*`) |
+| `claude/settings.json`, `keybindings.json`, `statusline.sh`, `CLAUDE.md` | every `CLAUDE_CONFIG_DIR` account dir found (`~/.claude`, `~/.claude-*`) |
 | `claude/mods/` | `~/.config/claude-mods/` — Claude Code mods (e.g. `subagent-row`, the subagent status rows), loaded via `env.CLAUDE_CODE_PLUGIN_DIRS` in settings.json |
 | `claude/agents/`, `commands/`, `output-styles/`, `rules/`, `skills/` | same account dirs — personal-default agents/commands/output-styles/rules/skills available in every project, unless a project defines its own |
+| `claude/hooks/` | `~/.config/claude-hooks/` — hook scripts run from settings.json (e.g. `session_title.py`, which keeps session names meaningful) |
+| `iterm2/open-file` | `~/.config/iterm2/open-file` — iTerm2 Cmd+click handler (Markdown in a glow pane, code in VS Code) |
 | `iterm2/com.googlecode.iterm2.plist` | imported into the `com.googlecode.iterm2` preferences domain (macOS only) |
 | `iterm2/Oxocarbon.itermcolors` | standalone copy of the iTerm2 color theme (import manually, not touched by `install.sh`) |
 
@@ -52,8 +54,8 @@ Uses `apt-get` for `zsh`/`git`/`curl`, and upstream install scripts for `starshi
 2. Installs `oh-my-zsh` plus the `zsh-syntax-highlighting` and `zsh-autosuggestions` plugins
 3. Installs `starship`, `eza`, `mcfly`, `tmux`, `ripgrep`, `fd`, `jq`, `neovim`, `herdr`, `gh`, `wget`, `uv`, `glow` and `lazygit` if not already present (on Linux, user-level tools go to `~/.local/bin`, so no sudo prompt)
 4. Copies `.zshrc`, `.zshenv`, `starship.toml`, `.tmux.conf`, the Neovim config and `bin/` scripts into place (backing up existing files), then installs the LazyVim plugins
-5. Copies the Claude Code config into every `CLAUDE_CONFIG_DIR` account directory it finds under `$HOME` (`~/.claude`, plus any `~/.claude-<alias>` from a `CLAUDE_CONFIG_DIR=... claude` shell alias) — settings, key bindings, status line scripts, and the personal agents/commands/output-styles/rules/skills
-6. On macOS: installs iTerm2 (if missing) and imports `iterm2/com.googlecode.iterm2.plist` into its preferences (restart iTerm2 to pick it up)
+5. Copies the Claude Code config into every `CLAUDE_CONFIG_DIR` account directory it finds under `$HOME` (`~/.claude`, plus any `~/.claude-<alias>` from a `CLAUDE_CONFIG_DIR=... claude` shell alias) — settings, key bindings, status line script, global `CLAUDE.md`, and the personal agents/commands/output-styles/rules/skills
+6. On macOS: installs iTerm2 (if missing), installs `open-file` and links iTerm2's `cc-status` into `~/.config/iterm2/`, and imports `iterm2/com.googlecode.iterm2.plist` into its preferences (restart iTerm2 to pick it up)
 7. Prompts for your git name/email and writes `~/.gitconfig` from the template (skipped if `~/.gitconfig` already exists)
 8. Installs herdr's Claude integration (session restore) and herdr's skill into `~/.claude`
 9. Copies `env/.env.example` to `~/.env` **only if `~/.env` doesn't already exist** — it will not touch or overwrite real secrets

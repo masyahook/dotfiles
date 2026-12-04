@@ -1,0 +1,100 @@
+{
+  "library": "Lucide",
+  "repository": "https://github.com/lucide-icons/lucide",
+  "revision": "076b52527f0c5fe4cc1cd2472ef716fc332ccf0e",
+  "assets": {
+    "document_heart": {
+      "source_icons": [
+        "file-heart"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/file-heart.svg"
+      ]
+    },
+    "document_search": {
+      "source_icons": [
+        "file-search"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/file-search.svg"
+      ]
+    },
+    "brain_circuit": {
+      "source_icons": [
+        "brain-circuit"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/brain-circuit.svg"
+      ]
+    },
+    "database": {
+      "source_icons": [
+        "database"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/database.svg"
+      ]
+    },
+    "bot": {
+      "source_icons": [
+        "bot"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/bot.svg"
+      ]
+    },
+    "graph_nodes": {
+      "source_icons": [
+        "waypoints"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/waypoints.svg"
+      ]
+    },
+    "bot_small_a": {
+      "source_icons": [
+        "bot"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/bot.svg"
+      ]
+    },
+    "bot_small_b": {
+      "source_icons": [
+        "bot"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/bot.svg"
+      ]
+    },
+    "bot_small_c": {
+      "source_icons": [
+        "bot"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/bot.svg"
+      ]
+    },
+    "database_code": {
+      "source_icons": [
+        "database",
+        "file-code"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/database.svg",
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/file-code.svg"
+      ]
+    },
+    "people_table": {
+      "source_icons": [
+        "users-round",
+        "table-2"
+      ],
+      "source_urls": [
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/users-round.svg",
+        "https://github.com/lucide-icons/lucide/blob/076b52527f0c5fe4cc1cd2472ef716fc332ccf0e/icons/table-2.svg"
+      ]
+    }
+  },
+  "modifications": "Recoloured to the skill palette, stroke weights, scaling and placement. Some icons combine two stock icons. No generative imagery."
+}

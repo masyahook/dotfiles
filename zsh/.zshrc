@@ -52,6 +52,9 @@ alias gnb='git checkout -b'  # create a new branch and switch to it
 
 # conda-based aliases (edit env names to match your own)
 alias cda='conda deactivate'
+alias cdg='conda activate guide'
+alias cdp='conda activate predmod'
+alias cdt='conda activate tol_env'
 
 # venv-based aliases
 alias sup='source .venv/bin/activate'
@@ -64,9 +67,10 @@ alias wget='wget --content-disposition'
 
 # claude
 alias clw='claude --worktree'
-# Separate Claude config dirs for different personas/projects, e.g.:
-# alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
+# Separate Claude config dirs for different accounts
 alias claude-personal='CLAUDE_CONFIG_DIR=~/.claude-personal claude'
+alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
+alias clc='claude-work'
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
@@ -103,6 +107,9 @@ alias sonnet='clp --model sonnet'
 alias opus='clp --model opus'
 
 alias dev='cd ~/Developer'
+alias kg='cd ~/Developer/my-project'
+alias ch='cd ~/Developer/my-project'
+alias salon='cd ~/Developer/salon-booking-bot'
 
 # Neovim as the default editor when installed
 command -v nvim >/dev/null && export EDITOR=nvim VISUAL=nvim
