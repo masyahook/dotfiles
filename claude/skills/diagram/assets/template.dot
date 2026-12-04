@@ -1,0 +1,41 @@
+// <One line saying what this diagram shows.>
+// Render with scripts/render.py; the fixed layout requires neato -n2.
+// Palette: Navy #1B2B4B; Blue #2F6FE4; Panel gray #F1F4F8; White #FFFFFF; Text #000000.
+// Typography: Helvetica Neue Regular and Bold (swap for any installed family).
+// Canvas 1672 x 941; image point (x,y) maps to pos="x,941-y!".
+digraph MyDiagram {
+  graph [layout="neato", overlap="true", splines="true", notranslate="true",
+         outputorder="nodesfirst", bgcolor="white", dpi=72, pad=0, margin=0,
+         viewport="1672,941,1,836,470.5", charset="UTF-8"];
+  node [fontname="Helvetica Neue", fontcolor="#000000", margin="0"];
+  edge [color="#1B2B4B", penwidth="2.15", arrowsize="1.05"];
+  // Pins the canvas to 1672 x 941 regardless of where the content sits.
+  canvas [shape="box", label="", style="invis", fixedsize="true",
+          width="23.222222", height="13.069444", pos="836,470.5!"];
+
+  // ---------------------------------------------------------------------
+  // Panels first, so every card and label paints on top of them.
+  // Declaration order is paint order.
+  // ---------------------------------------------------------------------
+  first_panel [shape="box", label="", pos="480,470!", width="8.3333", height="8.3333",
+               fixedsize="true", margin="0", style="rounded,filled",
+               fillcolor="#F1F4F8", color="#1B2B4B", penwidth="1.7"];
+
+  // ---------------------------------------------------------------------
+  // Cards, pills and header bands.
+  // ---------------------------------------------------------------------
+
+  // ---------------------------------------------------------------------
+  // Icons. image= is resolved from the render's working directory.
+  // ---------------------------------------------------------------------
+
+  // ---------------------------------------------------------------------
+  // Native text. shape="plain" centres the label on its pos.
+  // ---------------------------------------------------------------------
+  first_panel_title [shape="plain", pos="480,860!", label="Panel Title",
+                     fontname="Helvetica Neue Bold", fontsize="24.5", fontcolor="#1B2B4B"];
+
+  // ---------------------------------------------------------------------
+  // Connectors. Point counts must be 1 + 3k; see references/edges.md.
+  // ---------------------------------------------------------------------
+}

@@ -29,6 +29,8 @@ FIVE_H_USED=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // e
 WEEK_USED=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
 FIVE_H_RESET=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
 WEEK_RESET=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
+SESSION_ID=$(echo "$input" | jq -r '.session_id // empty')
+SESSION_NAME=$(echo "$input" | jq -r '.session_name // empty')
 PR_NUMBER=$(echo "$input" | jq -r '.pr.number // empty')
 PR_URL=$(echo "$input" | jq -r '.pr.url // empty')
 PR_STATE=$(echo "$input" | jq -r '.pr.review_state // empty')
@@ -115,4 +117,8 @@ LINE2="${BRIGHT_CYAN}${BOLD}ctx${RESET} ${BAR_COLOR}${BAR}${RESET} ${BOLD}${PCT}
 [ -n "$FIVE_H_SEG" ] && LINE2="${LINE2}${SEP}${FIVE_H_SEG}"
 [ -n "$WEEK_SEG" ] && LINE2="${LINE2}${SEP}${WEEK_SEG}"
 echo -e "$LINE2"
+
+LINE3="${GRAY}id${RESET} ${SESSION_ID}"
+[ -n "$SESSION_NAME" ] && LINE3="${LINE3}${SEP}${GRAY}name${RESET} ${BOLD}${SESSION_NAME}${RESET}"
+echo -e "$LINE3"
 exit 0
