@@ -68,7 +68,7 @@ brew "poppler"
 brew "cmake"
 
 # ── Secrets ─────────────────────────────────────────────
-# ? cask "automic-vault/isotopes/automic-vault"
+cask "automic-vault/isotopes/automic-vault"
 
 # ── Cloud & containers ──────────────────────────────────
 cask "docker-desktop"
