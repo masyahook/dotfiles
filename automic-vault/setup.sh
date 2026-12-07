@@ -37,7 +37,9 @@ step "Verified Launchers and Access Levels" \
 
 step "Harden CLI tools" \
 	"Run: av scan" \
-	"Then for each tool it flags, e.g.: av harden gh && av doctor gh"
+	"Then for each tool it flags, e.g.: av harden gh && av doctor gh" \
+	"After av harden gh, point Git at the signed gh by full path (a bare 'gh' is flagged):" \
+	"  for h in github.com gist.github.com; do git config --global --replace-all credential.https://\$h.helper '!/opt/homebrew/opt/gh-cli/bin/gh auth git-credential' '^!gh '; done"
 
 step "Secrets (manual)" \
 	"NEW Mac: wait a few minutes for iCloud Keychain to deliver synced secrets, then check: av list" \
