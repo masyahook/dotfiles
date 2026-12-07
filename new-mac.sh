@@ -35,7 +35,8 @@ log "Automic Vault: guided setup of app-only settings"
 cat <<'EOF'
 
 ==> Done. Manual steps left:
-  1. Unzip the AirDropped bundle: ~/.env, .p12 certs (double-click each), Claude memory.
+  1. Open the new-mac-bundle DMG and run: bash /Volumes/new-mac-bundle/restore.sh
+     (use `bash`: macOS kills scripts started directly from a DMG). Eject older bundles first.
   2. Log in: Telegram, WhatsApp, Notion, Claude, Google Drive, Spotify, Zoom, NordVPN.
   3. Log in to Claude Code: run `claude` once (config lives in ~/.claude).
   4. Grant permissions when asked: Raycast (Accessibility), OpenSuperWhisper (Microphone).
