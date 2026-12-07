@@ -252,6 +252,10 @@ herdr --skill >"$HOME/.claude/skills/herdr/SKILL.md"
 if [ "$OS" = "Darwin" ]; then
 	log "Installing iTerm2"
 	[ -d "/Applications/iTerm.app" ] || install_packages --cask iterm2
+	log "Installing FiraCode Nerd Font (used by the iTerm2 profile)"
+	install_packages --cask font-fira-code-nerd-font
+	# Brew copies the font files, but macOS doesn't always register them.
+	swift "$REPO_DIR/fonts/register-fonts.swift"
 	log "Installing iTerm2 helper scripts into ~/.config/iterm2"
 	mkdir -p "$HOME/.config/iterm2"
 	# Cmd+click handler, used by the profile's Semantic History setting.
