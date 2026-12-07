@@ -6,6 +6,7 @@ tap "my-monkeys/tap"
 
 # ── Daily apps ──────────────────────────────────────────
 cask "iterm2"
+cask "font-fira-code-nerd-font"   # iTerm font (icons in starship/eza)
 cask "notion"
 cask "telegram"
 cask "whatsapp"
