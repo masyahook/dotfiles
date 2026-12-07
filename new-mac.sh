@@ -28,6 +28,9 @@ fi
 log "Applying shell, editor, Claude and iTerm config (install.sh)"
 "$REPO_DIR/install.sh"
 
+log "Applying macOS keyboard shortcuts and settings (macos.sh)"
+"$REPO_DIR/macos.sh"
+
 log "Cloning repos into $DEV_DIR"
 mkdir -p "$DEV_DIR"
 echo "Your GitHub repos:"

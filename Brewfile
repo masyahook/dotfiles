@@ -11,7 +11,7 @@ cask "telegram"
 cask "whatsapp"
 cask "claude"                 # Claude desktop app
 cask "raycast"
-cask "my-monkeys/tap/opensuperwhisper"
+cask "my-monkeys/tap/opensuperwhisper", trusted: true
 cask "google-chrome"
 cask "spotify"
 cask "zoom"
@@ -59,7 +59,7 @@ brew "herdr"
 brew "mole"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
-brew "steipete/tap/remindctl"
+brew "steipete/tap/remindctl", trusted: true
 brew "gogcli"
 brew "ffmpeg"
 brew "imagemagick"

@@ -7,21 +7,17 @@ My personal shell setup: zsh + [oh-my-zsh](https://ohmyz.sh/) + [starship](https
 Open Terminal and paste:
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" \
-  && eval "$(/opt/homebrew/bin/brew shellenv)" \
-  && brew install gh \
-  && gh auth login --web \
-  && gh repo clone masyahook/dotfiles ~/Developer/dotfiles \
-  && ~/Developer/dotfiles/new-mac.sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/masyahook/dotfiles/main/bootstrap.sh)"
 ```
 
-It installs Homebrew and `gh`, logs you in to GitHub in the browser, then runs `new-mac.sh`:
+`bootstrap.sh` installs Homebrew and `gh`, logs you in to GitHub in the browser, clones this repo to `~/Developer/dotfiles` (or pulls it if it's already there), then runs `new-mac.sh`:
 1. Installs every app and CLI tool in `Brewfile`.
 2. Installs Claude Code.
 3. Runs `install.sh` (shell, nvim, Claude, iTerm config — see below).
-4. Lists my GitHub repos and asks which to clone into `~/Developer`.
+4. Runs `macos.sh`: keyboard shortcuts (Option+Space language switch, Raycast on Cmd+Space, OpenSuperWhisper on Option+\`), ABC + Russian keyboards, no autocorrect.
+5. Lists my GitHub repos and asks which to clone into `~/Developer`.
 
-At the end it prints the manual steps left (logins, permissions, secrets). To add an app later, add a line to `Brewfile` (`brew search <name>` finds it) and run `brew bundle --file=Brewfile`.
+**Re-running is safe.** Paste the same command again any time, e.g. after adding an app to `Brewfile` or a config to this repo: installed apps are skipped, unchanged config files are left alone, and only what's new gets installed. At the end it prints the manual steps left (logins, permissions, secrets). To add an app later, add a line to `Brewfile` (`brew search <name>` finds it) and run `brew bundle --file=Brewfile`.
 
 ## Layout
 
@@ -33,6 +29,8 @@ At the end it prints the manual steps left (logins, permissions, secrets). To ad
 | `nvim/` | `~/.config/nvim/` (LazyVim starter) |
 | `bin/herdr-layout` | `~/.local/bin/herdr-layout` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
+| `git/ignore` | `~/.config/git/ignore` (global gitignore) |
+| `ccstatusline/settings.json` | `~/.config/ccstatusline/settings.json` (Claude Code status line) |
 | `git/.gitconfig.template` | `~/.gitconfig` (rendered with your name/email) |
 | `env/.env.example` | `~/.env` (template — fill in your own keys) |
 | `claude/settings.json`, `keybindings.json`, `statusline.sh`, `CLAUDE.md` | every `CLAUDE_CONFIG_DIR` account dir found (`~/.claude`, `~/.claude-*`) |

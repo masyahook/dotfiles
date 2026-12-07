@@ -12,6 +12,10 @@ log() { printf '\033[1;34m==>\033[0m %s\n' "$1"; }
 backup_and_copy() {
 	local src="$1" dest="$2"
 	mkdir -p "$(dirname "$dest")"
+	# Re-runs leave unchanged files alone: no copy, no .bak file.
+	if [ -e "$dest" ] && cmp -s "$src" "$dest"; then
+		return
+	fi
 	if [ -e "$dest" ] && [ ! -L "$dest" ]; then
 		cp "$dest" "$dest.bak.$(date +%Y%m%d%H%M%S)"
 	fi
@@ -159,6 +163,10 @@ backup_and_copy "$REPO_DIR/zsh/.zshenv" "$HOME/.zshenv"
 
 log "Linking starship config"
 backup_and_copy "$REPO_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
+
+log "Linking global gitignore and ccstatusline config"
+backup_and_copy "$REPO_DIR/git/ignore" "$HOME/.config/git/ignore"
+backup_and_copy "$REPO_DIR/ccstatusline/settings.json" "$HOME/.config/ccstatusline/settings.json"
 
 log "Linking tmux config"
 backup_and_copy "$REPO_DIR/tmux/.tmux.conf" "$HOME/.tmux.conf"
