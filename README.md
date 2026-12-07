@@ -96,6 +96,10 @@ Uses `apt-get` for `zsh`/`git`/`curl`, and upstream install scripts for `starshi
 
 `install.sh` installs the `claude/` content into `~/.claude` (and into any other `~/.claude-*` config dir it finds). A project's own `.claude/` (agents, commands, rules, skills) still takes precedence over these personal defaults when both define something with the same name.
 
+## Insomnia (keep the Mac awake)
+
+`insomnia/install.sh` installs [Insomnia](https://github.com/krishhgg/Insomnia), a menu bar app that keeps the Mac awake with the lid closed. It's not on Homebrew (the `insomnia` cask is an unrelated API client), so the script downloads a pinned GitHub release, checks its checksum and build attestation, then runs the app's own installer, which asks for your password to add a sudoers rule for `pmset`. `new-mac.sh` runs it. To upgrade, bump `VERSION`, `SHA256` and `COMMIT` from the release notes.
+
 ## herdr (agents side by side)
 
 [herdr](https://herdr.dev/) is a terminal multiplexer built for coding agents: a background server keeps every pane running after you disconnect, and a sidebar shows each agent's state (`working`, `blocked`, `done`). Run `herdr` to attach, `ctrl+b` then `q` to detach. Start with the mouse; `ctrl+b` then `?` lists keybindings.

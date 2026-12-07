@@ -32,6 +32,9 @@ log "Applying macOS keyboard shortcuts and settings (macos.sh)"
 log "Automic Vault: guided setup of app-only settings"
 "$REPO_DIR/automic-vault/setup.sh"
 
+log "Insomnia: keep-awake menu bar app (GitHub release, asks for your password)"
+"$REPO_DIR/insomnia/install.sh"
+
 cat <<'EOF'
 
 ==> Done. Manual steps left:
