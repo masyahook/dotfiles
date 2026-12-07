@@ -82,6 +82,14 @@ Uses `apt-get` for `zsh`/`git`/`curl`, and upstream install scripts for `starshi
 
 `~/.env` is sourced by `.zshrc` but is **never committed** — `env/.env.example` only ships placeholder values for `GITHUBTOKEN`, `GITHUBEMAIL`, `GITHUBUSERNAME`, `GITHUB_PERSONAL_ACCESS_TOKEN`, and `WANDB_API_KEY`. After install, edit `~/.env` and fill in your real keys.
 
+### Automic Vault (moving secrets out of `.env`)
+
+[Automic Vault](https://gh.hhj520.top/automic-vault/automic-vault) keeps secrets in the macOS Keychain and hands them to one command at a time: `av inject +WANDB_API_KEY -- python train.py`. Secrets with iCloud sync on arrive on a new Mac by themselves; access rules don't sync and can only be set in the app.
+
+- The Brewfile installs the app; `zsh/.zshenv` puts `av` on `PATH`.
+- `automic-vault/setup.sh` walks through the app-only steps (my preferred Access Levels are written there). `new-mac.sh` runs it.
+- Adding secrets is manual: `av save NAME`, or `automic-vault/import-env.sh FILE [PROJECT_DIR]` to copy a `.env` file into the vault without changing the file. No secret names are kept in this repo.
+
 ## Claude Code config
 
 `claude/` holds just the personal-preference pieces of a Claude Code setup — status line scripts, key bindings, top-level `settings.json`, and personal-default agents/commands/output-styles/rules/skills — not the full `~/.claude` directory (which also holds session history, caches, and other machine/account-specific state that isn't portable).

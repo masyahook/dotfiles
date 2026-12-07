@@ -29,6 +29,8 @@ log "Applying shell, editor, Claude and iTerm config (install.sh)"
 log "Applying macOS keyboard shortcuts and settings (macos.sh)"
 "$REPO_DIR/macos.sh"
 
+log "Automic Vault: guided setup of app-only settings"
+"$REPO_DIR/automic-vault/setup.sh"
 
 cat <<'EOF'
 
