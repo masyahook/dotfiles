@@ -37,5 +37,11 @@ defaults write fr.my-monkey.opensuperwhisper KeyboardShortcuts_toggleRecord -str
 defaults write fr.my-monkey.opensuperwhisper KeyboardShortcuts_recordTriggerSlot0 -string "$OSW_KEY"
 defaults write fr.my-monkey.opensuperwhisper recordingTriggers -string "{\"triggers\":[{\"keyCombo\":{\"_0\":$OSW_KEY}}]}"
 
+log "OpenSuperWhisper dictionary (spoken -> written)"
+# Stored as JSON bytes. Add entries here: {"original": heard, "replacement": written, ...}.
+OSW_DICT='[{"original":"wasti","replacement":"VastAI","spacing":"standalone","isRegex":false,"alternates":[],"id":"DC7E62D5-C76C-485E-BFB5-E9E98FB3674A"}]'
+defaults write fr.my-monkey.opensuperwhisper customDictionaryData -data "$(printf '%s' "$OSW_DICT" | xxd -p | tr -d '\n')"
+defaults write fr.my-monkey.opensuperwhisper customDictionaryEnabled -bool true
+
 # Make the system shortcuts take effect without a logout.
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
