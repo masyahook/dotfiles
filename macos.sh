@@ -33,9 +33,9 @@ defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
 log "App hotkeys: Raycast Cmd+Space, OpenSuperWhisper Option+\`"
 defaults write com.raycast.macos raycastGlobalHotkey "Command-49"
 OSW_KEY='{"carbonModifiers":2048,"carbonKeyCode":50}'
-defaults write fr.my-monkey.opensuperwhisper KeyboardShortcuts_toggleRecord "$OSW_KEY"
-defaults write fr.my-monkey.opensuperwhisper KeyboardShortcuts_recordTriggerSlot0 "$OSW_KEY"
-defaults write fr.my-monkey.opensuperwhisper recordingTriggers "{\"triggers\":[{\"keyCombo\":{\"_0\":$OSW_KEY}}]}"
+defaults write fr.my-monkey.opensuperwhisper KeyboardShortcuts_toggleRecord -string "$OSW_KEY"
+defaults write fr.my-monkey.opensuperwhisper KeyboardShortcuts_recordTriggerSlot0 -string "$OSW_KEY"
+defaults write fr.my-monkey.opensuperwhisper recordingTriggers -string "{\"triggers\":[{\"keyCombo\":{\"_0\":$OSW_KEY}}]}"
 
 # Make the system shortcuts take effect without a logout.
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u

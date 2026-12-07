@@ -1,6 +1,6 @@
 # dotfiles
 
-My personal shell setup: zsh + [oh-my-zsh](https://ohmyz.sh/) + [starship](https://starship.rs/) prompt + [mcfly](https://github.com/cantino/mcfly) history search + [eza](https://github.com/eza-community/eza) for `ls`, [tmux](https://github.com/tmux/tmux), [glow](https://github.com/charmbracelet/glow) for rendering Markdown, [lazygit](https://github.com/jesseduffield/lazygit), [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), [herdr](https://herdr.dev/) for running coding agents side by side, a simplified copy of my [Claude Code](https://claude.com/claude-code) settings (including personal agents/commands/skills/rules shared across projects), and my [iTerm2](https://iterm2.com/) preferences (macOS only).
+My personal shell setup: zsh + [oh-my-zsh](https://ohmyz.sh/) + [starship](https://starship.rs/) prompt + [mcfly](https://github.com/cantino/mcfly) history search + [eza](https://github.com/eza-community/eza) for `ls`, [glow](https://github.com/charmbracelet/glow) for rendering Markdown, [lazygit](https://github.com/jesseduffield/lazygit), [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), [herdr](https://herdr.dev/) for running coding agents side by side, a simplified copy of my [Claude Code](https://claude.com/claude-code) settings (including personal agents/commands/skills/rules shared across projects), and my [iTerm2](https://iterm2.com/) preferences (macOS only).
 
 ## New Mac: one command
 
@@ -25,7 +25,6 @@ Open Terminal and paste:
 |---|---|
 | `zsh/.zshrc` | `~/.zshrc` |
 | `zsh/.zshenv` | `~/.zshenv` (puts `~/.local/bin` on `PATH` before `.zshrc` runs) |
-| `tmux/.tmux.conf` | `~/.tmux.conf` |
 | `nvim/` | `~/.config/nvim/` (LazyVim starter) |
 | `bin/herdr-layout` | `~/.local/bin/herdr-layout` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
@@ -71,8 +70,8 @@ Uses `apt-get` for `zsh`/`git`/`curl`, and upstream install scripts for `starshi
 
 1. Installs `zsh`, `git`, `curl` via the system package manager
 2. Installs `oh-my-zsh` plus the `zsh-syntax-highlighting` and `zsh-autosuggestions` plugins
-3. Installs `starship`, `eza`, `mcfly`, `tmux`, `ripgrep`, `fd`, `jq`, `neovim`, `herdr`, `gh`, `wget`, `uv`, `glow` and `lazygit` if not already present (on Linux, user-level tools go to `~/.local/bin`, so no sudo prompt)
-4. Copies `.zshrc`, `.zshenv`, `starship.toml`, `.tmux.conf`, the Neovim config and `bin/` scripts into place (backing up existing files), then installs the LazyVim plugins
+3. Installs `starship`, `eza`, `mcfly`, `ripgrep`, `fd`, `jq`, `neovim`, `herdr`, `gh`, `wget`, `uv`, `glow` and `lazygit` if not already present (on Linux, user-level tools go to `~/.local/bin`, so no sudo prompt)
+4. Copies `.zshrc`, `.zshenv`, `starship.toml`, the Neovim config and `bin/` scripts into place (backing up existing files), then installs the LazyVim plugins
 5. Copies the Claude Code config into every `CLAUDE_CONFIG_DIR` account directory it finds under `$HOME` (`~/.claude`, plus any `~/.claude-<alias>` from a `CLAUDE_CONFIG_DIR=... claude` shell alias) — settings, key bindings, status line script, global `CLAUDE.md`, and the personal agents/commands/output-styles/rules/skills
 6. On macOS: installs iTerm2 (if missing), installs `open-file` and links iTerm2's `cc-status` into `~/.config/iterm2/`, and imports `iterm2/com.googlecode.iterm2.plist` into its preferences (restart iTerm2 to pick it up)
 7. Prompts for your git name/email and writes `~/.gitconfig` from the template (skipped if `~/.gitconfig` already exists)
@@ -91,7 +90,7 @@ Uses `apt-get` for `zsh`/`git`/`curl`, and upstream install scripts for `starshi
 
 ## herdr (agents side by side)
 
-[herdr](https://herdr.dev/) is a terminal multiplexer built for coding agents: a background server keeps every pane running after you disconnect, and a sidebar shows each agent's state (`working`, `blocked`, `done`). Run `herdr` to attach, `ctrl+b` then `q` to detach. Start with the mouse; `ctrl+b` then `?` lists keybindings. Don't run it inside tmux — both use `ctrl+b`.
+[herdr](https://herdr.dev/) is a terminal multiplexer built for coding agents: a background server keeps every pane running after you disconnect, and a sidebar shows each agent's state (`working`, `blocked`, `done`). Run `herdr` to attach, `ctrl+b` then `q` to detach. Start with the mouse; `ctrl+b` then `?` lists keybindings.
 
 `herdr-layout` builds workspaces from `~/.config/herdr/layout.tsv` (not in this repo — it names your projects). One tab-separated line per workspace:
 

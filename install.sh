@@ -29,7 +29,16 @@ install_packages() {
 			log "Installing Homebrew"
 			/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 		}
-		brew install "${pkgs[@]}"
+		# Skip packages that are already installed (e.g. by the Brewfile) to avoid brew warnings.
+		local flags=() missing=() p
+		for p in "${pkgs[@]}"; do
+			if [[ "$p" == -* ]]; then
+				flags+=("$p")
+			elif ! brew list "$p" >/dev/null 2>&1; then
+				missing+=("$p")
+			fi
+		done
+		[ "${#missing[@]}" -eq 0 ] || brew install ${flags[@]+"${flags[@]}"} "${missing[@]}"
 	elif command -v apt-get >/dev/null 2>&1; then
 		sudo apt-get update -y
 		sudo apt-get install -y "${pkgs[@]}"
@@ -88,11 +97,11 @@ if ! command -v mcfly >/dev/null 2>&1; then
 	fi
 fi
 
-log "Installing tmux, ripgrep, fd, jq"
+log "Installing ripgrep, fd, jq"
 case "$OS" in
-Darwin) install_packages tmux ripgrep fd jq ;;
+Darwin) install_packages ripgrep fd jq ;;
 Linux)
-	install_packages tmux ripgrep fd-find jq
+	install_packages ripgrep fd-find jq
 	ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"
 	;;
 esac
@@ -168,8 +177,6 @@ log "Linking global gitignore and ccstatusline config"
 backup_and_copy "$REPO_DIR/git/ignore" "$HOME/.config/git/ignore"
 backup_and_copy "$REPO_DIR/ccstatusline/settings.json" "$HOME/.config/ccstatusline/settings.json"
 
-log "Linking tmux config"
-backup_and_copy "$REPO_DIR/tmux/.tmux.conf" "$HOME/.tmux.conf"
 
 log "Linking neovim (LazyVim) config"
 (cd "$REPO_DIR/nvim" && find . -type f) | while read -r f; do
