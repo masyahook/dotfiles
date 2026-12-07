@@ -2,6 +2,27 @@
 
 My personal shell setup: zsh + [oh-my-zsh](https://ohmyz.sh/) + [starship](https://starship.rs/) prompt + [mcfly](https://github.com/cantino/mcfly) history search + [eza](https://github.com/eza-community/eza) for `ls`, [tmux](https://github.com/tmux/tmux), [glow](https://github.com/charmbracelet/glow) for rendering Markdown, [lazygit](https://github.com/jesseduffield/lazygit), [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), [herdr](https://herdr.dev/) for running coding agents side by side, a simplified copy of my [Claude Code](https://claude.com/claude-code) settings (including personal agents/commands/skills/rules shared across projects), and my [iTerm2](https://iterm2.com/) preferences (macOS only).
 
+## New Mac: one command
+
+Open Terminal and paste:
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" \
+  && eval "$(/opt/homebrew/bin/brew shellenv)" \
+  && brew install gh \
+  && gh auth login --web \
+  && gh repo clone masyahook/dotfiles ~/Developer/dotfiles \
+  && ~/Developer/dotfiles/new-mac.sh
+```
+
+It installs Homebrew and `gh`, logs you in to GitHub in the browser, then runs `new-mac.sh`:
+1. Installs every app and CLI tool in `Brewfile`.
+2. Installs Claude Code.
+3. Runs `install.sh` (shell, nvim, Claude, iTerm config — see below).
+4. Lists my GitHub repos and asks which to clone into `~/Developer`.
+
+At the end it prints the manual steps left (logins, permissions, secrets). To add an app later, add a line to `Brewfile` (`brew search <name>` finds it) and run `brew bundle --file=Brewfile`.
+
 ## Layout
 
 | Path | Installs to |
@@ -68,7 +89,7 @@ Uses `apt-get` for `zsh`/`git`/`curl`, and upstream install scripts for `starshi
 
 `claude/` holds just the personal-preference pieces of a Claude Code setup — status line scripts, key bindings, top-level `settings.json`, and personal-default agents/commands/output-styles/rules/skills — not the full `~/.claude` directory (which also holds session history, caches, and other machine/account-specific state that isn't portable).
 
-I run Claude Code under two accounts via shell aliases (`CLAUDE_CONFIG_DIR=~/.claude-personal claude`, `CLAUDE_CONFIG_DIR=~/.claude-work claude`, see `zsh/.zshrc`), so `install.sh` installs the same `claude/` content into every `~/.claude*` directory it finds — a project's own `.claude/` (agents, commands, rules, skills) still takes precedence over these personal defaults when both define something with the same name.
+`install.sh` installs the `claude/` content into `~/.claude` (and into any other `~/.claude-*` config dir it finds). A project's own `.claude/` (agents, commands, rules, skills) still takes precedence over these personal defaults when both define something with the same name.
 
 ## herdr (agents side by side)
 

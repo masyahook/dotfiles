@@ -153,7 +153,7 @@ def scan_transcript(session_id: str, transcript_path: str, cwd: str) -> None:
         cwd: Directory to run gh in.
 
     Example:
-        >>> scan_transcript("6e31...", "~/.claude-work/projects/x/6e31....jsonl", "/tmp")
+        >>> scan_transcript("6e31...", "~/.claude/projects/x/6e31....jsonl", "/tmp")
     """
     create_ids = set()
     url = None

@@ -67,10 +67,6 @@ alias wget='wget --content-disposition'
 
 # claude
 alias clw='claude --worktree'
-# Separate Claude config dirs for different accounts
-alias claude-personal='CLAUDE_CONFIG_DIR=~/.claude-personal claude'
-alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
-alias clc='claude-work'
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
@@ -101,14 +97,11 @@ export PATH="$HOME/.local/bin:$PATH"
 alias mdshow='glow'
 alias mdow='glow'
 
-# Short names for the personal Claude Code account
-alias clp='claude-personal'
-alias sonnet='clp --model sonnet'
-alias opus='clp --model opus'
+# Claude Code model shortcuts
+alias sonnet='claude --model sonnet'
+alias opus='claude --model opus'
 
 alias dev='cd ~/Developer'
-alias kg='cd ~/Developer/my-project'
-alias ch='cd ~/Developer/my-project'
 alias salon='cd ~/Developer/salon-booking-bot'
 
 # Neovim as the default editor when installed
