@@ -15,7 +15,6 @@ Open Terminal and paste:
 2. Installs Claude Code.
 3. Runs `install.sh` (shell, nvim, Claude, iTerm config — see below).
 4. Runs `macos.sh`: keyboard shortcuts (Option+Space language switch, Raycast on Cmd+Space, OpenSuperWhisper on Option+\`), ABC + Russian keyboards, no autocorrect.
-5. Lists my GitHub repos and asks which to clone into `~/Developer`.
 
 **Re-running is safe.** Paste the same command again any time, e.g. after adding an app to `Brewfile` or a config to this repo: installed apps are skipped, unchanged config files are left alone, and only what's new gets installed. At the end it prints the manual steps left (logins, permissions, secrets). To add an app later, add a line to `Brewfile` (`brew search <name>` finds it) and run `brew bundle --file=Brewfile`.
 

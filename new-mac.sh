@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# One-shot setup for a fresh Mac: apps (Brewfile), Claude Code, config (install.sh),
-# then asks which of your GitHub repos to clone into ~/Developer.
-# Safe to re-run: installed apps, existing repos and config dirs are skipped.
+# One-shot setup for a fresh Mac: apps (Brewfile), Claude Code, config (install.sh), keyboard (macos.sh).
+# Safe to re-run: installed apps and unchanged config files are skipped.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEV_DIR="$HOME/Developer"
 
 log() { printf '\033[1;34m==>\033[0m %s\n' "$1"; }
 
@@ -31,18 +29,6 @@ log "Applying shell, editor, Claude and iTerm config (install.sh)"
 log "Applying macOS keyboard shortcuts and settings (macos.sh)"
 "$REPO_DIR/macos.sh"
 
-log "Cloning repos into $DEV_DIR"
-mkdir -p "$DEV_DIR"
-echo "Your GitHub repos:"
-gh repo list --limit 100 --json name -q '.[].name' | column
-read -rp "Repos to clone (space-separated, Enter to skip): " -a REPOS
-for repo in ${REPOS[@]+"${REPOS[@]}"}; do
-	if [ -d "$DEV_DIR/$repo" ]; then
-		echo "  $repo already exists, skipping"
-	else
-		gh repo clone "$repo" "$DEV_DIR/$repo"
-	fi
-done
 
 cat <<'EOF'
 
