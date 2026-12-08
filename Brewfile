@@ -74,6 +74,7 @@ cask "automic-vault/isotopes/automic-vault"
 cask "docker-desktop"
 brew "awscli"
 cask "azure-cli"
+brew "databricks/tap/databricks"
 # ? brew "azcopy"
 # ? brew "gdrive"
 
