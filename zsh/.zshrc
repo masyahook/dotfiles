@@ -101,6 +101,9 @@ alias mdow='glow'
 alias sonnet='claude --model sonnet'
 alias opus='claude --model opus'
 
+# firstmate: one Claude session that runs a crew of agents in herdr (installed by firstmate/install.sh)
+alias firstmate='(cd ~/Developer/firstmate && claude)'
+
 alias dev='cd ~/Developer'
 alias salon='cd ~/Developer/salon-booking-bot'
 

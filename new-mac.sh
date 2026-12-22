@@ -35,6 +35,9 @@ log "Automic Vault: guided setup of app-only settings"
 log "Insomnia: keep-awake menu bar app (GitHub release, asks for your password)"
 "$REPO_DIR/insomnia/install.sh"
 
+log "firstmate: clone + helper tools (treehouse, no-mistakes, *-axi)"
+"$REPO_DIR/firstmate/install.sh"
+
 cat <<'EOF'
 
 ==> Done. Manual steps left:
