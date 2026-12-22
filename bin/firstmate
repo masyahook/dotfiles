@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Starts firstmate (https://github.com/kunchenguid/firstmate) inside herdr: makes sure a herdr
+# server is running, opens a "firstmate" workspace running Claude in ~/Developer/firstmate (once),
+# then attaches to herdr. The first mate launches its crew as tabs in that same herdr session.
+# Env: FIRSTMATE_SESSION=<name> uses a named herdr session; FIRSTMATE_NO_ATTACH=1 skips attaching.
+set -euo pipefail
+
+FM_DIR="$HOME/Developer/firstmate"
+LABEL=firstmate
+S=()
+[ -z "${FIRSTMATE_SESSION:-}" ] || S=(--session "$FIRSTMATE_SESSION")
+
+[ -d "$FM_DIR/.git" ] || {
+	echo "firstmate is not installed: run ~/Developer/dotfiles/firstmate/install.sh" >&2
+	exit 1
+}
+
+if ! herdr ${S[@]+"${S[@]}"} status server 2>/dev/null | grep -q "status: running"; then
+	nohup herdr ${S[@]+"${S[@]}"} server >/dev/null 2>&1 &
+	for _ in $(seq 50); do
+		herdr ${S[@]+"${S[@]}"} status server 2>/dev/null | grep -q "status: running" && break
+		sleep 0.2
+	done
+fi
+
+if ! herdr ${S[@]+"${S[@]}"} workspace list | jq -e --arg l "$LABEL" '.result.workspaces[] | select(.label == $l)' >/dev/null; then
+	ws=$(herdr ${S[@]+"${S[@]}"} workspace create --cwd "$FM_DIR" --label "$LABEL" --env FM_BACKEND=herdr)
+	pane=$(jq -r .result.root_pane.pane_id <<<"$ws")
+	herdr ${S[@]+"${S[@]}"} pane run "$pane" claude >/dev/null
+fi
+
+[ -z "${FIRSTMATE_NO_ATTACH:-}" ] || exit 0
+if [ -n "${HERDR_ENV:-}" ]; then
+	echo "Already inside herdr: switch to the '$LABEL' workspace in the sidebar."
+else
+	exec herdr ${S[@]+"${S[@]}"}
+fi

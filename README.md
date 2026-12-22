@@ -116,7 +116,7 @@ Each workspace gets a `code` tab (Neovim) and an `agents` tab (two Claude panes)
 
 `firstmate/install.sh` clones [firstmate](https://github.com/kunchenguid/firstmate) to `~/Developer/firstmate` and installs the tools it needs: `treehouse`, `no-mistakes`, `gh-axi`, `chrome-devtools-axi`, `lavish-axi`, `tasks-axi` and `quota-axi` (herdr, `jq`, `gh` and node come from the Brewfile). It also sets `config/backend` to `herdr`, so crew tabs open in herdr. `new-mac.sh` runs it; re-run it any time to update.
 
-Run `firstmate` (a zsh alias that starts Claude inside the clone) and talk to the first mate. Watch the crew with `herdr`.
+Run `firstmate` (`bin/firstmate`, installed to `~/.local/bin`). It starts the herdr server if needed, opens a `firstmate` workspace running Claude in the clone, and attaches you to herdr. The first mate then opens its crewmates and second mates as tabs in that same session. Inside herdr, it only creates the workspace.
 
 ## iTerm2 (macOS only)
 
